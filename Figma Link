@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html>
+<head><title>My Prototype</title></head>
+<body style="margin:0">
+  <iframe
+    style="border:none; width:100vw; height:100vh;"
+    src="<iframe style="border: 1px solid rgba(0, 0, 0, 0.1);" width="800" height="450" src="https://embed.figma.com/proto/S0OG2OerTC60O0cWbHwo68/Retailer-enhancement?node-id=23854-52551&viewport=431%2C226%2C0.14&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=23854%3A52551&page-id=23854%3A52541&embed-host=share" allowfullscreen></iframe>?embed-host=share"
+    allowfullscreen>
+  </iframe>
+</body>
+</html>
