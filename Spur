@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-width:1210px;background:#f6f7f9;color:#1f2228;font-family:Inter,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* layout */
+.app{display:flex;min-height:100vh}
+.side{width:195px;flex:none;background:#f2f3f5;padding:30px 7px 30px 21px}
+.main{flex:1}
+
+/* sidebar */
+.brand{display:flex;align-items:center;gap:5px;margin-bottom:12px;text-decoration:none}
+.logo{width:27px;height:27px;border-radius:5px;background:#1a47e5;display:grid;place-items:center}
+.brand span{font-size:18px;font-weight:600;color:#1f2228}
+.nav a{display:flex;align-items:center;gap:7px;height:27px;padding:0 7px;margin-bottom:3px;border-radius:5px;font-size:12.5px;text-decoration:none;color:#1f2228}
+.nav a:hover{background:#e8eaee}
+.nav a.on{background:#dfe5f7;color:#1a47e5;font-weight:600}
+.nav svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav h4{margin:15px 7px 6px;font-size:9px;font-weight:500;letter-spacing:.06em;color:#6b7080}
+.nav .gap{height:47px}
+
+/* shared */
+.card{background:#fff;border:1px solid #e8eaee;border-radius:9px}
+.badge{display:inline-block;font-size:10px;font-weight:600;padding:3px 8px;border-radius:999px;margin-left:4px;vertical-align:1px}
+.b-done{background:#e3f5ec;color:#0f7a45}
+.b-opt{background:#eceef2;color:#4a4f5c}
+.b-next{background:#fcefd9;color:#8a5a00}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:37px;padding:0 14px;border:1px solid #e3e5ea;border-radius:6px;background:#fff;font-size:12px;color:#1f2228;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.btn:hover{background:#f6f7f9}
+.btn-p{background:#1a47e5;border-color:#1a47e5;color:#fff;text-decoration:none}
+.btn-p:hover{background:#1338bd}
+.bar{height:7px;border-radius:99px;background:#eceef2;overflow:hidden}
+.bar i{display:block;height:100%;background:#1a47e5;border-radius:99px}
+
+/* screens: home shows by default, connect shows when #connect is targeted */
+.screen{display:none}
+#home{display:block}
+#connect:target{display:block}
+#connect:target ~ #home{display:none}
+
+/* ---------- home ---------- */
+#home{padding:26px 31px 40px 20px}
+#home h1{margin:0;font-size:22px;font-weight:700;line-height:1.2}
+#home .sub{margin:2px 0 0;font-size:11.5px;color:#6b7080}
+.chips{display:flex;align-items:center;gap:17px;margin:19px 0 18px}
+.chip{display:inline-flex;align-items:center;height:36px;padding:0 20px;border-radius:18px;font-size:10.5px;font-weight:600}
+.c-green{background:#e3f5ec;color:#0f7a45;width:127px;justify-content:center}
+.c-amber{background:#fcefd9;color:#8a5a00;width:177px;justify-content:center}
+.c-grey{background:#eceef2;color:#4a4f5c;width:200px;justify-content:center}
+.chips .btn{margin-left:auto;height:36px;padding:0 13px;font-size:11.5px}
+.row1{display:flex;gap:15px}
+.setup{flex:0 0 597px;height:247px;padding:17px 17px 0}
+.setup h3,.attn h3,.qa h3{margin:0 0 15px;font-size:14px;font-weight:700}
+.task{display:flex;align-items:center;justify-content:space-between;height:58px;border-top:1px solid #e8eaee;font-size:12px}
+.setup .bar{margin-bottom:7px}
+.setup .task:first-of-type{border-top:1px solid #eceef2}
+.task .btn{height:37px}
+.task .btn-p{width:78px;font-size:12px}
+.task .btn:not(.btn-p){width:55px}
+.attn{flex:1;height:247px;padding:17px}
+.attn p{margin:0 0 9px;font-size:11.5px;line-height:1.55;color:#6b7080;padding-bottom:8px;border-bottom:1px solid #e8eaee}
+.attn .fail{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.attn .fail .badge{font-size:10px}
+.stats{display:flex;gap:14px;margin:18px 0}
+.stat{flex:1;height:82px;padding:18px 17px 0}
+.stat span{display:block;font-size:12px;color:#6b7080}
+.stat b{display:block;margin-top:2px;font-size:24px;font-weight:700;line-height:1.2}
+.qa{height:97px;padding:17px}
+.qa h3{margin-bottom:9px}
+.qa .btns{display:flex;gap:14px}
+.qa .btn{height:37px;padding:0 13px;font-size:12px}
+
+/* ---------- connect / onboarding ---------- */
+#connect{width:605px;margin-left:107px;padding:48px 0 40px}
+#connect h1{margin:0;font-size:22px;font-weight:700;line-height:1.2}
+#connect .sub{margin:16px 0 15px;font-size:11.5px;color:#6b7080}
+#connect .bar{margin-bottom:13px}
+.step{padding:17px 17px 0;margin-bottom:14px;height:78px}
+.step h3{margin:0;font-size:14px;font-weight:700;line-height:1.5}
+.step p{margin:10px 0 0;font-size:11.5px;color:#6b7080}
+.step.cur{height:127px;border-color:#1a47e5}
+.step.tall{height:127px}
+.step .btn{margin-top:13px}
+.step .btn{white-space:nowrap;font-size:12px}
+.step .btn-p{padding:0 15px;font-weight:600;text-decoration:underline}
+.step .btn:not(.btn-p){padding:0 14px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="side">
+  <a class="brand" href="#">
+    <span class="logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M9.5 13.5c1.4 1.6 3.6 1.6 5 0"/></svg></span>
+    <span>Spur</span>
+  </a>
+  <nav class="nav">
+    <a href="#" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="#"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 13h4l1.5 2.5h5L16 13h4"/></svg>Inbox</a>
+    <a href="#"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 16v-4M12 16V9M16 16v-2"/><circle cx="16" cy="8" r="1.5"/></svg>Analytics</a>
+    <h4>ENGAGE</h4>
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>Broadcasts</a>
+    <a href="#"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="12" rx="2"/><path d="M8 21l3-4M9 10v2M12 10v2"/></svg>Message Templates</a>
+    <h4>AUTOMATE</h4>
+    <a href="#"><svg viewBox="0 0 24 24"><rect x="6" y="9" width="12" height="9" rx="3"/><path d="M12 5v4M10 13h.01M14 13h.01M4 13h2M18 13h2"/></svg>AI Agents</a>
+    <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M12 8v4M6 16v-2h12v2"/></svg>Workflows</a>
+    <a href="#"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="14" height="11" rx="3"/><path d="M8 10h6"/><circle cx="18" cy="17" r="3"/></svg>Comment to DM</a>
+    <h4>AUDIENCE</h4>
+    <a href="#"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="3"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 16a3.5 3.5 0 0 1 7 0"/></svg>Contacts</a>
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></svg>Segments &amp; Tags</a>
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Orders</a>
+    <a href="#"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 11h6"/></svg>Payments</a>
+    <div class="gap"></div>
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>Switch to legacy</a>
+    <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>Settings</a>
+  </nav>
+</aside>
+
+<main class="main">
+
+  <!-- Screen 2: Connect WhatsApp (shown after clicking Connect) -->
+  <section class="screen" id="connect">
+    <h1>Let's get you replying to customers</h1>
+    <p class="sub">About 10 minutes. Step 1 of 5. You can skip any optional step and return later.</p>
+    <div class="bar"><i style="width:20%"></i></div>
+
+    <div class="card step cur">
+      <h3>1. Connect WhatsApp</h3>
+      <p>Why: this is where customers message you. Agents and automations need it to work.</p>
+      <a class="btn btn-p" href="#connect">Connect WhatsApp</a>
+    </div>
+    <div class="card step">
+      <h3>2. Connect your store <span class="badge b-done">Done</span></h3>
+      <p>Orders and customers sync automatically.</p>
+    </div>
+    <div class="card step">
+      <h3>3. Create your first AI agent</h3>
+      <p>Why: an agent answers customer questions on its own, so you only handle what needs a person.</p>
+    </div>
+    <div class="card step tall">
+      <h3>4. Set up an automation <span class="badge b-opt">Optional</span></h3>
+      <p>Why: automations run fixed steps when something happens, like an order being placed.</p>
+      <a class="btn" href="#connect">Skip for now</a>
+    </div>
+    <div class="card step">
+      <h3>5. Launch a campaign <span class="badge b-opt">Optional</span></h3>
+      <p>Why: broadcasts bring customers back. Needs an approved message template.</p>
+    </div>
+  </section>
+
+  <!-- Screen 1: Home (landing page) -->
+  <section class="screen" id="home">
+    <h1>Welcome, Aakash</h1>
+    <p class="sub">Your store is set up on day 1 of the trial. Next: connect WhatsApp so customers can reach you.</p>
+
+    <div class="chips">
+      <span class="chip c-green">Store Connected</span>
+      <span class="chip c-amber">Whatsapp Not Connected</span>
+      <span class="chip c-grey">Trial: 14 Days Left, Ends 23 Dec</span>
+      <a class="btn" href="#">Add a card</a>
+    </div>
+
+    <div class="row1">
+      <div class="card setup">
+        <h3>Finish setup: 2 of 5 done</h3>
+        <div class="bar"><i style="width:40%"></i></div>
+        <div class="task"><span>Connect WhatsApp <span class="badge b-next">Up next</span></span><a class="btn btn-p" href="#connect">Connect</a></div>
+        <div class="task"><span>Create your first AI agent</span><a class="btn" href="#">Start</a></div>
+        <div class="task"><span>Set up an automation <span class="badge b-opt">Optional</span></span><a class="btn" href="#">Skip</a></div>
+      </div>
+      <div class="card attn">
+        <h3>Needs attention</h3>
+        <p>Nothing yet. Conversations that are unassigned, waiting for a human or failed will appear here.</p>
+        <div class="fail"><span>Failed automations</span><span class="badge b-done">0 failed</span></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="card stat"><span>Conversations (30 days)</span><b>0</b></div>
+      <div class="card stat"><span>Resolved by AI agents</span><b>0</b></div>
+      <div class="card stat"><span>Orders</span><b>0</b></div>
+      <div class="card stat"><span>Active AI agents / automations</span><b>0 / 0</b></div>
+    </div>
+
+    <div class="card qa">
+      <h3>Quick actions</h3>
+      <div class="btns">
+        <a class="btn" href="#">Create AI agent</a>
+        <a class="btn" href="#">New automation</a>
+        <a class="btn" href="#">Send broadcast</a>
+        <a class="btn" href="#">Import contacts</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+</div>
+</body>
+</html>
